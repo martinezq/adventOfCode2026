@@ -18,7 +18,14 @@ function run(data) {
 
     // U.log('Hello');
 
-    const result = data.length;
+    const groups = R.groupBy(x => x, data);
+    const counts = R.map(R.length, groups);
+    
+    const groupList = R.toPairs(counts);
+    const orderedGroupList = R.sort((a, b) => b[1] - a[1], groupList);
+
+    const top3 = R.takeLast(3, orderedGroupList).map(x => Number(x[0]));
+    const result = R.reduce(R.multiply, 1, top3);
 
     return result;
 }
